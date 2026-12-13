@@ -966,11 +966,11 @@
   @media (max-width:760px){ .c-hero .inner{ grid-template-columns:1fr; } .c-hero figure{ width:min(200px,60%); margin:0 auto; order:-1; } }
   .svc-img.pos-right{ object-position:72% center; }
   .creds{ background:var(--white); border-bottom:1px solid var(--line); }
-  .creds .wrap{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; padding-block:1.3rem; }
+  .creds .wrap{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; padding-block:1.3rem; }
   .creds div{ border-left:3px solid var(--orange); padding-left:.8rem; }
   .creds strong{ display:block; font-family:var(--display); font-weight:600; color:var(--gulf); font-size:1rem; line-height:1.25; }
   .creds span{ font-size:.82rem; color:var(--ink-soft); }
-  @media (max-width:860px){ .creds .wrap{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:860px){ .creds .wrap{ grid-template-columns:repeat(2,minmax(0,1fr)); } .creds .wrap > div:first-child{ grid-column:1 / -1; } }
   .svc-grid .card{ padding-top:0; overflow:hidden; }
   .svc-img{ display:block; width:calc(100% + 3.2rem); height:auto; max-width:none; margin:0 -1.6rem 1.2rem; aspect-ratio:16/9; object-fit:cover; background:#f5ede1; }
   .svc-art{ display:flex; align-items:center; justify-content:center; }
@@ -1020,6 +1020,7 @@
 
 <section class="creds" style="padding-block:0;" aria-label="Formación">
 <div class="wrap">
+<div><strong>13 años en la región</strong><span>Trabajo en salud comunitaria en el Paso del Norte</span></div>
 <div><strong>MD, PhD, MPH</strong><span>Medicina, salud ambiental, salud pública</span></div>
 <div><strong>Capacitación FFI, nivel 3</strong><span>Directorio de consultores del Food Finance Institute</span></div>
 <div><strong>Inglés y español</strong><span>Trabajo, conferencias y documentos en ambos</span></div>
