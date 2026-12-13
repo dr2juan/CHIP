@@ -19,4 +19,22 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://chip-ep.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chip-ep.com/"/>
   </url>
+  <url>
+    <loc>https://chip-ep.com/consulting/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chip-ep.com/consulting/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chip-ep.com/es/consulting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chip-ep.com/consulting/"/>
+  </url>
+  <url>
+    <loc>https://chip-ep.com/es/consulting/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chip-ep.com/consulting/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chip-ep.com/es/consulting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chip-ep.com/consulting/"/>
+  </url>
 </urlset>
