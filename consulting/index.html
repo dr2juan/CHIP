@@ -950,6 +950,10 @@
   .independence p{ color:var(--ink); font-size:.98rem; }
   .independence p + p{ margin-top:.6rem; color:var(--ink-soft); font-size:.92rem; }
   .svc-grid{ margin-top:2.2rem; }
+  .mode-card .svc-list{ margin-top:.9rem; }
+  .mode-card .svc-note{ margin-top:.9rem; font-size:.9rem; }
+  @media (min-width:681px){ .svc-grid .svc-wide{ grid-column:span 2; } .svc-grid .svc-wide .svc-img{ aspect-ratio:21/8; } }
+  @media (min-width:901px){ .svc-grid .svc-wide .svc-list{ columns:2; column-gap:1.6rem; } .svc-grid .svc-wide .svc-list li{ break-inside:avoid; } }
   .mode-card.m-gray{ border-top-color:var(--gray); }
   .mode-card .cred{ margin-top:auto; padding-top:1rem; font-size:.84rem; color:var(--gulf); font-weight:500; }
   .c-hero{ position:relative; background:var(--gulf); color:#fff; overflow:hidden; }
@@ -1003,7 +1007,7 @@
 <div>
 <span class="kicker">Independent consulting</span>
 <h1>Consulting with Dr. Aguilera</h1>
-<p class="lead">Food systems and food business consulting, environmental health consulting, bilingual speaking, expert review, and document services, for clients anywhere in the U.S.</p>
+<p class="lead">Healthy food access and food business consulting, environmental health consulting, bilingual speaking, expert review, and document services, in English and Spanish, for clients anywhere in the U.S.</p>
 <div class="cta-row"><a class="btn btn-primary" href="#contact">Get in touch</a><a class="btn btn-ghost" href="#services">See services</a></div>
 </div>
 <figure>
@@ -1015,7 +1019,7 @@
 
 <section class="creds" style="padding-block:0;" aria-label="Background">
 <div class="wrap">
-<div><strong>13 years in the region</strong><span>Community health work across the Paso del Norte</span></div>
+<div><strong>13 years in the region</strong><span>Community health work across the binational Paso del Norte</span></div>
 <div><strong>MD, PhD, MPH</strong><span>Medicine, environmental health, public health</span></div>
 <div><strong>Food Finance Institute trained, Level 3</strong><span>Listed in its consultant directory</span></div>
 <div><strong>English and Spanish</strong><span>Work, talks, and documents in both</span></div>
@@ -1027,11 +1031,20 @@
 <div class="wrap">
 <h2 class="sr-only">Services</h2>
 <div class="grid-3 svc-grid">
-<div class="card mode-card m-food">
+<div class="card mode-card m-food svc-wide">
 <img class="svc-img" src="../assets/consulting-food.webp" width="760" height="353" loading="lazy" alt="Watercolor illustration of a community garden and a produce stand."/>
 <span class="mode-kicker">Food systems</span>
-<h3>Food systems and food business consulting</h3>
-<p>I help small grocers, food retailers, and food startups plan for funding and growth. Depending on your needs, we can put together a budget for a grant proposal, a 90-day plan for putting it into action, or a simple way to track and report progress.</p>
+<h3>Healthy food access and food business consulting</h3>
+<p>I help small grocers, food retailers, food hubs, food startups, and community food organizations plan for funding and growth. Depending on your needs, we can put together a budget for a grant proposal, a 90-day plan for putting it into action, or a simple way to track and report progress.</p>
+<ul class="svc-list">
+<li>Identifying barriers to healthy food access in a community, and practical ways to address them</li>
+<li>Community needs assessments and GIS mapping of needs and assets</li>
+<li>Financial packaging and sustainability planning for funding applications</li>
+<li>Planning nutrition programs, such as produce prescriptions and nutrition education, and measuring their impact</li>
+<li>Community engagement and participatory research, in English and Spanish</li>
+<li>Trainings, workshops, and toolkits for staff, community health workers, and partners</li>
+</ul>
+<p class="svc-note">Most of my work is with low-income and Spanish-speaking communities on the U.S.-Mexico border.</p>
 <p class="cred">Food Finance Institute trained, Level 3</p>
 </div>
 <div class="card mode-card m-enviro">
