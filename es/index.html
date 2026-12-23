@@ -867,6 +867,18 @@
   .hero2{ position:relative; overflow:hidden; padding-block:0; background:var(--gulf); color:#fff; }
   .hero2 .bg{ position:absolute; inset:0; background-image:linear-gradient(120deg, rgba(0,40,86,.93) 0%, rgba(28,58,94,.82) 50%, rgba(12,104,116,.6) 100%), var(--hero-photo); background-size:cover; background-position:center; }
   .hero2 .bg::after{ content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size:54px 54px; -webkit-mask-image:radial-gradient(120% 95% at 85% 10%,#000,transparent 70%); mask-image:radial-gradient(120% 95% at 85% 10%,#000,transparent 70%); }
+  /* Holiday 2026: decorative snowfall only inside the hero, removed automatically Jan 7. */
+  .hero-snow{ position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none; display:none; }
+  .hero-snow.is-active{ display:block; }
+  .hero-snow .flake{ position:absolute; top:0; left:var(--x); height:100%; width:1px; animation:chip-snow-fall var(--speed) linear var(--delay) infinite; will-change:transform; }
+  .hero-snow .flake span{ position:absolute; top:0; color:#eaf6ff; opacity:var(--alpha); font-family:system-ui,sans-serif; font-size:var(--size); line-height:1; text-shadow:0 0 9px rgba(209,233,255,.19); animation:chip-snow-turn var(--speed) linear var(--delay) infinite; }
+  @keyframes chip-snow-fall{ from{transform:translate3d(0,-24px,0)} to{transform:translate3d(var(--drift),calc(100% + 24px),0)} }
+  @keyframes chip-snow-turn{ from{transform:rotate(0deg)} to{transform:rotate(150deg)} }
+  .hero-snow.is-paused .flake,.hero-snow.is-paused .flake span{ animation-play-state:paused; }
+  .hero-snow-toggle{ background:transparent; border:0; color:#dbe3ec; font:inherit; font-size:.75rem; cursor:pointer; padding:.45rem 0; margin-top:.5rem; text-decoration:underline; text-underline-offset:3px; }
+  .hero-snow-toggle[hidden]{ display:none; }
+  @media (max-width:680px){ .hero-snow .flake:nth-child(n+21){ display:none; } }
+  @media (prefers-reduced-motion:reduce), print{ .hero-snow,.hero-snow-toggle{ display:none !important; } }
   .hero2 .inner{ position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:2rem var(--gutter) 4rem; display:grid; grid-template-columns:minmax(0,1fr) minmax(340px,400px); gap:2.3rem; align-items:start; text-align:left; }
   .hero2 .hero-copy{ min-width:0; }
   .hero2 h1{ color:#fff; font-size:clamp(2.35rem,4.3vw,3.55rem); line-height:1.04; letter-spacing:-0.03em; text-wrap:balance; }
@@ -1608,6 +1620,7 @@
 <!-- HERO -->
 <section class="hero2" style="--hero-photo:url(../assets/hero-bg.webp);">
 <div aria-hidden="true" class="bg"></div>
+<div class="hero-snow" aria-hidden="true"></div>
 <div class="inner">
 <div class="hero-copy">
 <p class="eyebrow on-dark">Proyectos de Impacto en la Salud Comunitaria</p>
@@ -1618,6 +1631,7 @@
 <a class="btn btn-primary" href="#partner">Colabore con CHIP</a>
 <a class="btn btn-ghost" href="#research">Explore la investigación</a>
 </div>
+<button class="hero-snow-toggle" type="button" hidden>Pausar nieve</button>
 </div>
 <div class="hero-platform" role="group" aria-labelledby="hero-platform-title">
 <p class="diagram-title" id="hero-platform-title">Una plataforma · tres dominios conectados</p>
@@ -2451,14 +2465,49 @@ window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(u
 window.addEventListener('resize',update,{passive:true});
 update();})();
 (function(){
-var t=document.querySelector('.news-toggle');if(!t)return;
-var extra=document.querySelectorAll('.news-extra');
-t.addEventListener('click',function(){
-var open=t.getAttribute('aria-expanded')==='true';
-extra.forEach(function(c){c.classList.toggle('folded',open);});
-t.setAttribute('aria-expanded',open?'false':'true');
-t.textContent=open?'Ver 13 novedades m\u00e1s':'Ver menos novedades';
-});})();
+  // A one-off seasonal enhancement: return to the normal four-card default on Jan 7, 2027.
+  var now=new Date();
+  var holiday=now>=new Date(2026,11,23)&&now<new Date(2027,0,7);
+  var t=document.querySelector('.news-toggle');
+  if(t){
+    var cards=Array.from(document.querySelectorAll('#news .news-card'));
+    var count=holiday?8:4;
+    var extra=cards.slice(count);
+    cards.slice(0,count).forEach(function(c){c.classList.remove('folded');});
+    function collapsedLabel(){return 'Ver '+extra.length+' novedades más';}
+    t.textContent=collapsedLabel();
+    t.addEventListener('click',function(){
+      var open=t.getAttribute('aria-expanded')==='true';
+      extra.forEach(function(c){c.classList.toggle('folded',open);});
+      t.setAttribute('aria-expanded',open?'false':'true');
+      t.textContent=open?collapsedLabel():"Ver menos novedades";
+    });
+  }
+  if(!holiday||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var snow=document.querySelector('.hero-snow');
+  var control=document.querySelector('.hero-snow-toggle');
+  if(!snow||!control)return;
+  var fragment=document.createDocumentFragment();
+  for(var i=0;i<36;i++){
+    var flake=document.createElement('span');
+    flake.className='flake';
+    var glyph=document.createElement('span');
+    glyph.textContent=i%3===0?'❄︎':'·';
+    flake.style.setProperty('--x',((i*37.3+3)%100).toFixed(1)+'%');
+    flake.style.setProperty('--speed',(13+(i*7%13))+'s');
+    flake.style.setProperty('--delay',-(i*3.7%23).toFixed(1)+'s');
+    flake.style.setProperty('--size',(i%3===0?12+i%7:15+i%6)+'px');
+    flake.style.setProperty('--alpha',(0.22+(i%5)*0.055).toFixed(2));
+    flake.style.setProperty('--drift',(i%2===0?22+i%25:-22-i%25)+'px');
+    flake.appendChild(glyph); fragment.appendChild(flake);
+  }
+  snow.appendChild(fragment); snow.classList.add('is-active');
+  control.hidden=false;
+  control.addEventListener('click',function(){
+    var paused=snow.classList.toggle('is-paused');
+    control.textContent=paused?"Reanudar nieve":"Pausar nieve";
+  });
+})();
 </script>
 </body>
 </html>
