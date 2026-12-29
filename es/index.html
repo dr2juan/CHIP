@@ -2509,7 +2509,7 @@ update();})();
     flake.style.setProperty('--x',((i*37.3+3)%100).toFixed(1)+'%');
     flake.style.setProperty('--speed',(13+(i*7%13))+'s');
     flake.style.setProperty('--delay',-(i*3.7%23).toFixed(1)+'s');
-    flake.style.setProperty('--size',(i%3===0?12+i%7:15+i%6)+'px');
+    flake.style.setProperty('--size',(i%3===0?15+i%7:15+i%6)+'px');
     flake.style.setProperty('--alpha',(0.22+(i%5)*0.055).toFixed(2));
     flake.style.setProperty('--drift',(i%2===0?22+i%25:-22-i%25)+'px');
     flake.appendChild(glyph); fragment.appendChild(flake);
